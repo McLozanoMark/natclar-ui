@@ -219,18 +219,71 @@
       renderAuxTable();
       toast('📋 Tabla auxiliar simulada cargada correctamente.');
     });
-    byId('facAuxOpenModal')?.addEventListener('click', () => {
+    function openModalFallback(modalEl){
+      modalEl.style.display = 'block';
+      modalEl.removeAttribute('aria-hidden');
+      modalEl.setAttribute('aria-modal', 'true');
+      modalEl.setAttribute('role', 'dialog');
+      modalEl.classList.add('show');
+      document.body.classList.add('modal-open');
+      if (!document.querySelector('[data-fac-aux-backdrop="true"]')) {
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop fade show';
+        backdrop.setAttribute('data-fac-aux-backdrop', 'true');
+        backdrop.addEventListener('click', closeAuxModal);
+        document.body.appendChild(backdrop);
+      }
+    }
+    function closeModalFallback(modalEl){
+      modalEl.classList.remove('show');
+      modalEl.style.display = 'none';
+      modalEl.setAttribute('aria-hidden', 'true');
+      modalEl.removeAttribute('aria-modal');
+      modalEl.removeAttribute('role');
+      document.querySelectorAll('[data-fac-aux-backdrop="true"]').forEach(el => el.remove());
+      if (!document.querySelector('.modal.show')) document.body.classList.remove('modal-open');
+    }
+    function openAuxModal(){
       updateStateFromAuxTable();
+      renderAuxTable();
       const modalEl = byId('facAuxModal');
-      if (!modalEl || !window.bootstrap?.Modal) return;
-      window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      if (!modalEl) {
+        toast('No se encontró la ventana de Tabla Auxiliar.');
+        return;
+      }
+      if (window.bootstrap?.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        return;
+      }
+      openModalFallback(modalEl);
+    }
+    function closeAuxModal(){
+      const modalEl = byId('facAuxModal');
+      if (!modalEl) return;
+      if (window.bootstrap?.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+        return;
+      }
+      closeModalFallback(modalEl);
+    }
+    document.addEventListener('click', (e) => {
+      const openBtn = e.target.closest('#facAuxOpenModal');
+      if (openBtn) {
+        e.preventDefault();
+        openAuxModal();
+        return;
+      }
+      const closeBtn = e.target.closest('#facAuxModal [data-bs-dismiss="modal"]');
+      if (closeBtn && !window.bootstrap?.Modal) {
+        e.preventDefault();
+        closeAuxModal();
+      }
     });
     byId('facAuxSaveAndClose')?.addEventListener('click', () => {
       updateStateFromAuxTable();
       syncAuxLauncher();
       syncRangeTabState();
-      const modalEl = byId('facAuxModal');
-      if (modalEl && window.bootstrap?.Modal) window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+      closeAuxModal();
       toast('✅ Tabla auxiliar actualizada correctamente.');
     });
     document.addEventListener('input', (e) => {
