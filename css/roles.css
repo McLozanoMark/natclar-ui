@@ -1,0 +1,169 @@
+/* Roles usa los componentes visuales base del sistema de mantenimiento:
+   page-header, search-wrap, btn-prim, card-item, icon-box, btn-action, btn-edit y btn-del. */
+
+#rl_mainContent .page-header {
+  margin-bottom: 24px;
+}
+
+#rl_listaRoles .card-item {
+  cursor: default;
+}
+
+#rl_listaRoles .card-item .btn-action {
+  text-decoration: none;
+}
+
+.rl-result-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Modal de Roles: conserva lógica, pero se alinea con paneles internos del sistema. */
+#rl_modalRol .modal-title {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#rl_modalRol .form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+#rl_modalRol .form-control,
+#rl_modalRol .form-select {
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  min-height: 42px;
+  box-shadow: none;
+}
+
+#rl_modalRol .form-control:focus,
+#rl_modalRol .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.12);
+}
+
+.rl-permissions-head h6 {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.rl-permissions-table {
+  margin-bottom: 0;
+}
+
+.rl-permissions-table thead th {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.04em;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-light) !important;
+  font-weight: 700;
+}
+
+.rl-permissions-table tbody td {
+  vertical-align: middle;
+  color: #0f172a;
+  font-size: 0.88rem;
+  border-top-color: #e2e8f0;
+}
+
+.rl-permissions-table tbody tr:hover > td {
+  background: #f8fafc;
+}
+
+.rl-switch-cell {
+  width: 84px;
+  min-width: 84px;
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.75rem 0.35rem !important;
+}
+
+.rl-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+}
+
+.rl-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rl-switch-slider {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #e9eef5;
+  border: 1px solid #cfd8e6;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rl-switch-slider::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+  transition: transform 0.18s ease;
+}
+
+.rl-switch input:focus-visible + .rl-switch-slider {
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.14), inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.rl-switch input:checked + .rl-switch-slider {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.rl-switch input:checked + .rl-switch-slider::before {
+  transform: translateX(18px);
+}
+
+@media (max-width: 768px) {
+  #rl_mainContent .page-header > .d-flex {
+    width: 100%;
+    justify-content: stretch !important;
+  }
+
+  #rl_mainContent .search-wrap,
+  #rl_mainContent .search-wrap input,
+  #rl_mainContent .btn-prim {
+    width: 100%;
+  }
+
+  #rl_listaRoles .card-item {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,203 @@
+/* =====================================================
+   SEPO - Previsualización de prueba psicológica
+   Alcance: únicamente #modalPreview
+   Objetivo: normalizar controles internos del preview sin afectar módulos admin.
+   ===================================================== */
+
+#modalPreview {
+  --pv-surface-soft: rgba(255, 255, 255, 0.10);
+  --pv-surface-panel: rgba(255, 255, 255, 0.14);
+  --pv-surface-field: rgba(255, 255, 255, 0.88);
+  --pv-surface-field-focus: rgba(255, 255, 255, 0.94);
+  --pv-border-soft: rgba(255, 255, 255, 0.18);
+  --pv-border-field: rgba(226, 232, 240, 0.72);
+  --pv-text-primary: #ffffff;
+  --pv-text-muted: rgba(226, 232, 240, 0.78);
+  --pv-text-field: #263244;
+  --pv-accent: #38bdf8;
+  --pv-accent-strong: #0ea5e9;
+  --pv-success: #22c55e;
+}
+
+/* Legibilidad del encabezado de avance */
+#modalPreview #pvPreguntas > .mb-4 small,
+#modalPreview #pvPreguntas > .mb-4 small.text-white-50,
+#modalPreview #pvPctText {
+  color: var(--pv-text-muted) !important;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 10px rgba(15, 23, 42, 0.24);
+}
+
+#modalPreview #pvPctText {
+  color: rgba(125, 211, 252, 0.94) !important;
+}
+
+/* La tarjeta conserva el glass, pero da un poco más de soporte visual a los controles internos */
+#modalPreview #pvQuestionCard {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16);
+}
+
+#modalPreview #pvQOptions {
+  gap: 14px !important;
+}
+
+/* Campos abiertos: claros para escribir, pero menos duros que blanco puro */
+#modalPreview #pvQOptions textarea.form-control,
+#modalPreview #pvQOptions textarea {
+  width: 100%;
+  min-height: 64px;
+  background: var(--pv-surface-field) !important;
+  color: var(--pv-text-field) !important;
+  border: 1px solid var(--pv-border-field) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  padding: 14px 16px !important;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  resize: vertical;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+#modalPreview #pvQOptions textarea.form-control::placeholder,
+#modalPreview #pvQOptions textarea::placeholder {
+  color: rgba(38, 50, 68, 0.64) !important;
+}
+
+#modalPreview #pvQOptions textarea.form-control:focus,
+#modalPreview #pvQOptions textarea:focus {
+  background: var(--pv-surface-field-focus) !important;
+  border-color: rgba(56, 189, 248, 0.75) !important;
+  box-shadow:
+    0 0 0 4px rgba(56, 189, 248, 0.16),
+    0 16px 34px rgba(15, 23, 42, 0.14) !important;
+  outline: none;
+}
+
+/* Matriz: evita el efecto “tabla Excel pegada” dentro del glass */
+#modalPreview #pvQOptions .table-responsive {
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+}
+
+#modalPreview #pvQOptions table.table,
+#modalPreview #pvQOptions table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #263244;
+  --bs-table-border-color: rgba(148, 163, 184, 0.26);
+  margin-bottom: 0 !important;
+  color: #263244 !important;
+  background: transparent !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#modalPreview #pvQOptions table thead th,
+#modalPreview #pvQOptions table th {
+  background: rgba(241, 245, 249, 0.94) !important;
+  color: #1f2a3a !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  font-size: 0.82rem !important;
+  font-weight: 800;
+  padding: 10px 12px !important;
+  vertical-align: middle;
+}
+
+#modalPreview #pvQOptions table tbody td,
+#modalPreview #pvQOptions table td {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #263244 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  padding: 10px 12px !important;
+  vertical-align: middle;
+}
+
+#modalPreview #pvQOptions table tbody tr:nth-child(even) td {
+  background: rgba(248, 250, 252, 0.86) !important;
+}
+
+#modalPreview #pvQOptions table tbody td:first-child {
+  font-weight: 700 !important;
+  color: #263244 !important;
+}
+
+#modalPreview #pvQOptions .form-check-input[type="radio"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0;
+  border: 1.5px solid rgba(148, 163, 184, 0.58);
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+}
+
+#modalPreview #pvQOptions .form-check-input[type="radio"]:checked {
+  background-color: var(--pv-accent-strong);
+  border-color: var(--pv-accent-strong);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+}
+
+/* Mensaje final / resultados: panel informativo integrado al fondo */
+#modalPreview #pvFactorResults {
+  width: min(680px, 92vw);
+  margin: 22px auto 0;
+}
+
+#modalPreview #pvFactorResults .alert,
+#modalPreview #pvFactorResults > div:not(:empty),
+#modalPreview #pvFactorResults > p:not(:empty) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+/* Caso actual: el mensaje llega como texto directo dentro de #pvFactorResults */
+#modalPreview #pvFactorResults:not(:empty) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(12px);
+  padding: 16px 18px !important;
+}
+
+/* Dots de avance: mismo comportamiento, acabado más integrado */
+#modalPreview #pvDots {
+  gap: 6px !important;
+}
+
+#modalPreview #pvDots > span,
+#modalPreview #pvDots > div {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  #modalPreview #pvPreguntas {
+    padding-inline: 16px !important;
+  }
+
+  #modalPreview #pvQuestionCard {
+    padding: 18px !important;
+  }
+
+  #modalPreview #pvQOptions table thead th,
+  #modalPreview #pvQOptions table th,
+  #modalPreview #pvQOptions table tbody td,
+  #modalPreview #pvQOptions table td {
+    padding: 9px 8px !important;
+    font-size: 0.78rem !important;
+  }
+}
